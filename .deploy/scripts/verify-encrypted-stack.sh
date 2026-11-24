@@ -51,8 +51,21 @@ echo "=== 3. MongoDB: open5gs collections ==="
 dc exec -T mongodb mongo $MONGO_TLS_FLAGS --quiet open5gs --eval 'print("  subscribers: "+db.subscribers.countDocuments({})); print("  accounts: "+db.accounts.countDocuments({}))'
 
 echo
-echo "=== 4. mongod encryption status (from log) ==="
-dc logs mongodb 2>&1 | grep -iE 'master encryption key|Encryption keys DB|vault' | tail -5
+echo "=== 4. mongod encryption status (from log, current container start only) ==="
+MDB_CID=$(dc ps -q mongodb 2>/dev/null | head -1)
+MDB_SINCE=""
+# Show only the current mongod start (State.StartedAt): after a stack restart
+# mongod may briefly come up before OpenBao is unsealed ("Vault is sealed" 503,
+# self-healed by the restart policy); with the full log history that transient
+# would keep appearing here forever.
+if [ -n "$MDB_CID" ]; then
+  MDB_SINCE=$(docker inspect -f '{{.State.StartedAt}}' "$MDB_CID" 2>/dev/null)
+fi
+if [ -n "$MDB_SINCE" ]; then
+  dc logs --since "$MDB_SINCE" mongodb 2>&1 | grep -iE 'master encryption key|Encryption keys DB|vault' | tail -5
+else
+  dc logs mongodb 2>&1 | grep -iE 'master encryption key|Encryption keys DB|vault' | tail -5
+fi
 
 echo
 echo "=== 5. TLS connection to OpenBao ($BAO_ADDR) ==="
