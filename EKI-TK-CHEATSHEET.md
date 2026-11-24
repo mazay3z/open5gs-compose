@@ -127,14 +127,8 @@ unset OPC
 у каждого свой случайный Ki и свой OPc:
 
 ```bash
-for IMSI in 999990000000101 999990000000102 999990000000103; do
-  OPC=$(openssl rand -hex 16)
-  bash .deploy/scripts/sim-kpdh.sh --gen 1 "$IMSI" --opc "$OPC" --hmac \
-       --out .deploy/profiles/load-eki-1.csv
-  unset OPC
-done
+bash -c 'OUT=.deploy/profiles/load-eki-1.csv; : > $OUT; for i in $(seq -w 1 100); do bash .deploy/scripts/sim-kpdh.sh --gen 1 999990000000$i --opc $(openssl rand -hex 16) --hmac --out $OUT; done; bash .deploy/scripts/import-profiles.sh $OUT'
 
-bash .deploy/scripts/import-profiles.sh .deploy/profiles/load-eki-1.csv
 # [row 1] imsi=999990000000101 eki=1: subscriber created
 # [row 2] imsi=999990000000102 eki=1: subscriber created
 # [row 3] imsi=999990000000103 eki=1: subscriber created
