@@ -5,8 +5,19 @@
 # container IDs are resolved via docker compose (independent of the project name).
 set -u
 cd "$(dirname "$0")/../.."
-# Compose file chain: base + local overrides + encrypted PSMDB overlay.
-COMPOSE_FILES=(-f docker-compose.yaml -f docker-compose.override.yaml -f docker-compose.encryption.yaml)
+# Compose file chain: follow the deployment's COMPOSE_FILE (.env) - it is the
+# switch for the dbtls overlay; fall back to the base encrypted chain.
+CF="${COMPOSE_FILE:-}"
+if [ -z "$CF" ] && [ -f .env ]; then
+  CF=$(grep -E '^COMPOSE_FILE=' .env | head -1 | cut -d= -f2-)
+fi
+if [ -n "$CF" ]; then
+  IFS=':;' read -r -a _CF_LIST <<<"$CF"
+else
+  _CF_LIST=(docker-compose.yaml docker-compose.override.yaml docker-compose.encryption.yaml)
+fi
+COMPOSE_FILES=()
+for _f in "${_CF_LIST[@]}"; do COMPOSE_FILES+=(-f "$_f"); done
 dc() { docker compose "${COMPOSE_FILES[@]}" "$@"; }
 
 # Resolve container IDs through compose (works for any compose project name).
@@ -58,7 +69,14 @@ ls .deploy/docker/local-data/openbao/data/ 2>/dev/null | head || true
 echo ""
 echo "=== mongodb: where does mongod actually store data (inside running container) ==="
 if is_running "$MDB_CID"; then
-  docker exec "$MDB_CID" sh -c 'ps aux | head -5; echo ---; ls -la /data 2>&1; echo ---; mongo --quiet --eval "printjson(db.serverCmdLineOpts().parsed.storage.dbPath)" 2>/dev/null || echo "dbPath query failed"' 2>&1 || true
+  # TLS mode from the RUNNING mongod config (single source of truth): with the
+  # dbtls overlay (requireTLS) a plaintext mongo shell is rejected, so the
+  # dbPath query must use --tls + the CA mounted in the container.
+  MTLS=""
+  if docker exec "$MDB_CID" grep -q 'requireTLS' /etc/mongod.conf 2>/dev/null; then
+    MTLS="--tls --tlsCAFile /etc/mongodb-tls-ca/ca.crt"
+  fi
+  docker exec -e MTLS="$MTLS" "$MDB_CID" sh -c 'ps aux | head -5; echo ---; ls -la /data 2>&1; echo ---; mongo $MTLS --quiet --eval "printjson(db.serverCmdLineOpts().parsed.storage.dbPath)" 2>/dev/null || echo "dbPath query failed"' 2>&1 || true
 else
   echo "mongodb container is not running"
 fi
