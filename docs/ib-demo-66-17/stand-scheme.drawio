@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="psbox" version="24.0.0" type="device" pages="2">
+  <diagram id="stand17" name="1. Стенд 66.17 (схематично)">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="ran" value="Доступ (RAN)" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="380" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="core" value="Ядро open5gs-compose — один сервер (Docker)" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="460" y="40" width="900" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="ext" value="Внешние связи" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="40" width="280" height="780" as="geometry" />
+        </mxCell>
+
+        <mxCell id="enb" value="eNB / srsRAN (S1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="70" y="120" width="320" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="gnb" value="gNB / ueransim (N2, N3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="70" y="240" width="320" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ue" value="UE (SIM абонента)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="70" y="380" width="320" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inet" value="Интернет / сеть предприятия" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="120" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ws" value="Рабочее место (WebUI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="240" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mme" value="MME" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="490" y="110" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hss" value="HSS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="700" y="110" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sgw" value="SGW-C / SGW-U" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="910" y="110" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pcrf" value="PCRF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="110" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="amf" value="AMF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="490" y="190" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="smf" value="SMF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="700" y="190" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pcf" value="PCF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="910" y="190" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="udm" value="UDM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="190" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ausf" value="AUSF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="490" y="270" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nrf" value="NRF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="700" y="270" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nssf" value="NSSF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="910" y="270" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="bsf" value="BSF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="270" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="udr" value="UDR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="490" y="350" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mongo" value="MongoDB (PSMDB 5.0)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="700" y="350" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="openbao" value="OpenBao (KMS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="910" y="350" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="webui" value="WebUI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="350" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eupf" value="eUPF (user plane)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="490" y="430" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="prom" value="Prometheus / Grafana" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="700" y="430" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Жёлтые — 4G EPC · синие — 5G SA · зелёные — данные и ключи. Схема — состав и связи; адреса, порты и порядок прописывания ключей — на странице 2." style="text;html=1;whiteSpace=wrap;fontSize=11;align=left;" vertex="1" parent="1">
+          <mxGeometry x="490" y="520" width="830" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" value="SIM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="ue" target="enb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="SIM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="ue" target="gnb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="S1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="enb" target="mme">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="N2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gnb" target="amf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="N3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gnb" target="eupf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="S6a" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="mme" target="hss">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="S11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="mme" target="sgw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="S5-C" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sgw" target="smf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="Gx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="smf" target="pcrf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="N4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="smf" target="eupf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="N11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="amf" target="smf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="N8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="amf" target="udm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="N10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="smf" target="udm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="N12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="amf" target="ausf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="udm" target="udr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="hss" target="mongo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="udr" target="mongo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="KEK / TK" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="openbao" target="mongo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="webui" target="mongo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="N6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="eupf" target="inet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ws" target="webui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="keys17" name="2. Как прописываются ключи (EKI/TK, KMS)">
+    <mxGraphModel dx="1600" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="20" />
+        <mxCell id="21" parent="0" />
+
+        <mxCell id="c1" value="1. КПХД — загрузочный файл" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;" vertex="1" parent="21">
+          <mxGeometry x="30" y="40" width="730" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="file" value="IMSI, EKI, E_KI, E_OPC, AMF [, HMAC]&lt;br&gt;E_KI = AES-128-ECB(TK, Ki) · E_OPC = AES-128-ECB(TK, OPc)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=12;align=center;" vertex="1" parent="21">
+          <mxGeometry x="50" y="90" width="690" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c2" value="2. Подготовка и импорт" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#fff9e6;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;" vertex="1" parent="21">
+          <mxGeometry x="30" y="250" width="730" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="simk" value="sim-kpdh.sh&lt;br&gt;генерация и проверка файла" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;" vertex="1" parent="21">
+          <mxGeometry x="50" y="300" width="330" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="tkm" value="tk-mgmt.sh create N&lt;br&gt;TK → OpenBao (значение не печатается)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;" vertex="1" parent="21">
+          <mxGeometry x="400" y="300" width="340" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="imp" value="import-profiles.sh &lt;file&gt;&lt;br&gt;TK из KMS · E_KI → Ki · E_OPC → OPc · запись в AUC (MongoDB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;" vertex="1" parent="21">
+          <mxGeometry x="50" y="410" width="690" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="Правила: идемпотентно (повтор → nochange) · fail-closed: неизвестный EKI / битый HMAC / KMS недоступен → ABORTED, БД не меняется · ротация: create новый EKI → revoke старый · profile-mgmt.py — правка APN/QoS/AMBR/slice/MSISDN после импорта" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#999999;fontSize=11;align=left;spacingLeft=8;dashed=1;" vertex="1" parent="21">
+          <mxGeometry x="50" y="520" width="690" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c3" value="OpenBao (KMS, KV v2)" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;" vertex="1" parent="21">
+          <mxGeometry x="790" y="40" width="890" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="s_tk" value="secret/transport-keys/eki-N&lt;br&gt;TK (AES-128)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;" vertex="1" parent="21">
+          <mxGeometry x="820" y="90" width="270" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s_op" value="secret/network/milenage-op&lt;br&gt;сетевой OP (fallback)&lt;br&gt;сейчас: ABSENT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;" vertex="1" parent="21">
+          <mxGeometry x="1120" y="90" width="270" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s_kek" value="secret/psmdb-encryption&lt;br&gt;KEK PSMDB&lt;br&gt;читается mongod при старте" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;" vertex="1" parent="21">
+          <mxGeometry x="1420" y="90" width="240" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c4" value="MongoDB — open5gs.subscribers" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;" vertex="1" parent="21">
+          <mxGeometry x="790" y="290" width="450" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="абонент: imsi, k, opc, slice, …&lt;br&gt;104 абонента&lt;br&gt;на диске: PSMDB AES256-CBC&lt;br&gt;канал: requireTLS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;" vertex="1" parent="21">
+          <mxGeometry x="820" y="340" width="390" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c5" value="Потребители / управление" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;" vertex="1" parent="21">
+          <mxGeometry x="1260" y="290" width="420" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="hss2" value="HSS / UDM — читают абонента" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=center;" vertex="1" parent="21">
+          <mxGeometry x="1300" y="340" width="360" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pm" value="profile-mgmt.py&lt;br&gt;APN, QoS, AMBR, slice, MSISDN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=center;" vertex="1" parent="21">
+          <mxGeometry x="1300" y="420" width="360" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c6" value="Проверка" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontStyle=1;fontSize=12;" vertex="1" parent="21">
+          <mxGeometry x="790" y="540" width="890" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="ver" value="verify-encrypted-stack.sh (read-only)&lt;br&gt;шифрование БД · TLS до KMS · KEK из KMS · нет plaintext IMSI в /data/db · WebUI 200 · EKI/TK в KMS · загрузочные файлы" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;align=left;spacingLeft=6;" vertex="1" parent="21">
+          <mxGeometry x="820" y="590" width="830" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="k1" value="файл" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="21" source="file" target="simk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="21" source="simk" target="imp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k3" value="TK → KMS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="21" source="tkm" target="s_tk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k4" value="EKI → TK" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="21" source="imp" target="s_tk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k5" value="если нет E_OPC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="21" source="imp" target="s_op">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k6" value="Ki, OPc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="21" source="imp" target="sub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k7" value="KEK при старте mongod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="21" source="s_kek" target="sub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="21" source="sub" target="hss2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=classic;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="21" source="pm" target="sub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+
