@@ -32,7 +32,11 @@ mme:
     - plmn_id:
         mcc: 999
         mnc: 99
-      tac: 9
+      # ВАЖНО: только ДИАПАЗОНОМ (9-10), т.е. "tac: 9" - нельзя!
+      # На одиночном TAC Open5GS отдаёт TAI list типа "different PLMNs",
+      # который не разбирает srsRAN_4G (srsUE) - attach падает (Attach Reject 0x6F).
+      # Подробности: pltebox-deploy/PLTEBOX-203/README.md, раздел srsRAN.
+      tac: 9-10
   security:
     integrity_order:
       - EIA2
