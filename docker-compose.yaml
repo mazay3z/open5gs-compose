@@ -115,6 +115,8 @@ services:
         condition: service_healthy
     command:
       - open5gs-pcrfd
+    ports:
+      - 9098:9090/tcp   # PLTEBOX-203: metrics PCRF -> Prometheus NMS
     volumes:
       - .deploy/docker/pcrf.yaml:/opt/open5gs/etc/open5gs/pcrf.yaml
       - .deploy/docker/diameter/pcrf:/opt/open5gs/etc/diameter/pcrf
@@ -131,6 +133,8 @@ services:
         condition: service_healthy
     command:
       - open5gs-hssd
+    ports:
+      - 9097:9090/tcp   # PLTEBOX-203: metrics HSS -> Prometheus NMS
     volumes:
       - .deploy/docker/hss.yaml:/opt/open5gs/etc/open5gs/hss.yaml
       - .deploy/docker/diameter/hss:/opt/open5gs/etc/diameter/hss
@@ -199,6 +203,7 @@ services:
       - open5gs-amfd
     ports:
       - 192.168.0.9:38412:38412/sctp
+      - 9095:9090/tcp   # PLTEBOX-203: metrics AMF -> Prometheus NMS (make-nms-configs.py)
     volumes:
       - .deploy/docker/amf.yaml:/opt/open5gs/etc/open5gs/amf.yaml
     networks:
@@ -251,6 +256,8 @@ services:
         condition: service_healthy
     command:
       - open5gs-pcfd
+    ports:
+      - 9096:9090/tcp   # PLTEBOX-203: metrics PCF -> Prometheus NMS
     volumes:
       - .deploy/docker/pcf.yaml:/opt/open5gs/etc/open5gs/pcf.yaml
     environment:
