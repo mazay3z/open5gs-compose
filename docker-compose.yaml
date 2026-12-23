@@ -202,7 +202,7 @@ services:
     command:
       - open5gs-amfd
     ports:
-      - 192.168.0.9:38412:38412/sctp
+      - 192.168.122.10:38412:38412/sctp   # PLTEBOX-203: stand 66.17 (VM1 pltebox-core)
       - 9095:9090/tcp   # PLTEBOX-203: metrics AMF -> Prometheus NMS (make-nms-configs.py)
     volumes:
       - .deploy/docker/amf.yaml:/opt/open5gs/etc/open5gs/amf.yaml
@@ -323,7 +323,7 @@ services:
     <<: *open5gs_svc_image
     profiles: [4g-core, 5g-core]
     ports:
-      - 9093:9090/tcp
+      - 9093:9091/tcp   # PLTEBOX-203: eUPF отдаёт metrics на 9091
 #      - 10.0.1.70:2152:2152/udp
     volumes:
       - .deploy/docker/upf.yaml:/opt/open5gs/etc/open5gs/upf.yaml
