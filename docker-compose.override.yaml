@@ -81,7 +81,10 @@ services:
       core-network:
         ipv4_address: ${UPF_IP}
     ports:
-      - 2152:2152/udp
+      # PLTEBOX-203 (24.12.2026): биндим N3 только на адрес стенда, а не на 0.0.0.0 —
+      # иначе docker-proxy занимает :2152 на всех адресах и eNB из NMS UE Validation
+      # не может занять свой 127.0.4.x:2152 ("Address already in use").
+      - 192.168.122.10:2152:2152/udp
       - 8081:8081/tcp
     sysctls:
       - net.ipv4.conf.all.forwarding=1
