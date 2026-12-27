@@ -17,14 +17,15 @@
 # (3GPP TS 35.208 Annex C) at import time and prints a per-row warning.
 #
 # Usage:
-#   sim-kpdh.sh --gen   <EKI> <IMSI> [--amf <AMF>] [--out <file>] [--hmac] [--opc <32hex>|--opc-derive]
-#   sim-kpdh.sh --rekey <EKI> <IMSI> --ki <32hex> [--amf <AMF>] [--out <file>] [--hmac] [--opc <32hex>|--opc-derive]
+#   sim-kpdh.sh --gen   <EKI> <IMSI> [--amf <AMF>] [--out <file>] [--hmac] [--opc <32hex>|--opc-derive|--opc-random]
+#   sim-kpdh.sh --rekey <EKI> <IMSI> --ki <32hex> [--amf <AMF>] [--out <file>] [--hmac] [--opc <32hex>|--opc-derive|--opc-random]
 #   --gen  : Ki generated from /dev/urandom - emulates KPXD personalization
 #   --rekey: re-encrypt known keys (e.g. migration of a plaintext ue.list row)
 #   --hmac : add the optional last HMAC column
 #   --opc  : OPc provided by the "KPXD" (32 hex) -> E_OPC column
 #   --opc-derive: OPc = AES128(network OP, Ki) from the KMS network OP
 #                 (emulates a KPXD holding the network OP; E_OPC column)
+#   --opc-random: OPc generated randomly in place (never appears in argv/process list; E_OPC column)
 #
 # Fail-closed: if the KMS is unavailable or the EKI is unknown, the file is NOT written.
 set -uo pipefail
@@ -34,7 +35,7 @@ source .deploy/scripts/lib-bao.sh
 
 MODE="${1:-}"; EKI="${2:-}"; IMSI="${3:-}"
 shift 3 2>/dev/null || true
-AMF="8000"; OUT=""; KI=""; WITH_HMAC=0; OPC=""; OPC_DERIVE=0
+AMF="8000"; OUT=""; KI=""; WITH_HMAC=0; OPC=""; OPC_DERIVE=0; OPC_RANDOM=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --amf) AMF="${2:-}"; shift 2;;
@@ -43,10 +44,15 @@ while [ $# -gt 0 ]; do
     --hmac) WITH_HMAC=1; shift;;
     --opc) OPC="${2:-}"; shift 2;;
     --opc-derive) OPC_DERIVE=1; shift;;
+    --opc-random) OPC_RANDOM=1; shift;;
     *) echo "unknown arg: $1" >&2; exit 2;;
   esac
 done
-[ -z "$OPC" ] || [ "$OPC_DERIVE" = 0 ] || { echo "--opc and --opc-derive are mutually exclusive" >&2; exit 2; }
+OPC_MODES=0
+[ -n "$OPC" ] && OPC_MODES=$((OPC_MODES + 1))
+[ "$OPC_DERIVE" = 1 ] && OPC_MODES=$((OPC_MODES + 1))
+[ "$OPC_RANDOM" = 1 ] && OPC_MODES=$((OPC_MODES + 1))
+[ "$OPC_MODES" -le 1 ] || { echo "--opc, --opc-derive and --opc-random are mutually exclusive" >&2; exit 2; }
 if [ -n "$OUT" ]; then
   case "$OUT" in /*) : ;; *) OUT="$CALLER_CWD/$OUT" ;; esac
 fi
@@ -87,6 +93,10 @@ if [ "$OPC_DERIVE" = "1" ]; then
     | python3 -c 'import sys,binascii; sys.stdout.buffer.write(binascii.unhexlify(sys.stdin.read().strip()))' \
     | openssl enc -nopad -aes-128-ecb -K "$NETOP" \
     | python3 -c 'import sys,binascii; print(binascii.hexlify(sys.stdin.buffer.read()).decode().strip())')
+fi
+if [ "$OPC_RANDOM" = "1" ]; then
+  # OPc generated here instead of on the command line (keeps the value out of argv/ps)
+  OPC=$(openssl rand -hex 16)
 fi
 if [ -n "$OPC" ]; then
   E_OPC=$(printf '%s' "$OPC" \
