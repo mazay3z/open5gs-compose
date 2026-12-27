@@ -96,7 +96,7 @@ mongo_eval_stdin() { # $1 = JS; runs in the mongodb container, JS via stdin (not
 row=0; created=0; updated=0; nochange=0
 abort() { echo "[row $row] FAIL: $1 - import ABORTED (fail-closed)" >&2; exit 1; }
 
-while IFS= read -r line; do
+while IFS= read -r line || [ -n "$line" ]; do
   case "$line" in ''|\#*) continue;; esac
   row=$((row+1))
   IFS=',' read -r -a F <<<"$line"
